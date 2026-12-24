@@ -1,0 +1,70 @@
+:root{
+  --mel:#ffc233; --mel-claro:#ffe3a0; --tinta:#1c1a3a; --papel:#fffaf0;
+  --texto:#45426a; --linha:#e8dcc0; --coral:#e4472f;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);
+  font:1.0625rem/1.6 ui-rounded,"SF Pro Rounded","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit;text-underline-offset:.2em}
+a:focus-visible{outline:3px solid var(--tinta);outline-offset:4px;border-radius:4px}
+h1,h2,h3{line-height:1.08;letter-spacing:-.025em;text-wrap:balance;margin:0}
+p{margin:0}
+.wrap{width:min(68rem,100% - 2.5rem);margin-inline:auto}
+
+.topo{background:var(--mel);overflow:hidden}
+.barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1.5rem;padding-block:1.25rem}
+.marca{display:inline-flex;align-items:center;gap:.6rem;font-size:1.3rem;font-weight:800;letter-spacing:-.03em;text-decoration:none}
+.marca svg{width:2.1rem;height:2.1rem}
+nav{display:flex;gap:1.4rem;font-weight:600}
+nav a{text-decoration:none;padding-block:.4rem}
+nav a:hover{text-decoration:underline}
+
+.hero{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:2rem;padding-block:3rem 5rem}
+.hero h1{font-size:clamp(2.5rem,6.2vw,4.5rem);font-weight:850}
+.hero p{font-size:1.2rem;max-width:32rem;margin-top:1.4rem}
+.botao{display:inline-block;margin-top:2rem;padding:.85rem 1.5rem;border-radius:.8rem;background:var(--tinta);color:#fff;font-weight:700;text-decoration:none}
+.botao:hover{background:#322e63}
+.voo{width:100%;height:auto;overflow:visible}
+.abelha{animation:pairar 4s ease-in-out infinite}
+.asa{transform-box:fill-box;transform-origin:50% 100%;animation:bater .5s ease-in-out infinite alternate}
+@keyframes pairar{50%{transform:translate(5px,-9px)}}
+@keyframes bater{to{transform:scaleX(.82) rotate(5deg)}}
+
+section{padding-block:5rem}
+h2{font-size:clamp(1.8rem,4vw,2.7rem);font-weight:800}
+.ideias{display:grid;grid-template-columns:1fr 1.5fr;gap:2.5rem 4rem}
+.ideias dl{margin:0}
+.ideias dl div{padding-block:1.5rem;border-top:1px solid var(--linha)}
+.ideias dl div:first-child{border-top:0;padding-top:.3rem}
+dt{font-size:1.3rem;font-weight:750;letter-spacing:-.015em}
+dd{margin:.35rem 0 0;color:var(--texto);max-width:36rem}
+
+.apps{background:var(--tinta);color:#fff}
+.apps .wrap{display:grid;grid-template-columns:1.5fr auto;align-items:center;gap:2.5rem}
+.apps p{margin-top:1rem;max-width:36rem;color:#d3d0ee}
+.favos{width:13rem;height:auto}
+
+.email{display:inline-block;margin-top:1.4rem;font-size:clamp(1.15rem,4.6vw,2rem);font-weight:750;letter-spacing:-.02em;text-decoration-color:var(--mel);text-decoration-thickness:.16em}
+.contato p{margin-top:1rem;color:var(--texto);max-width:36rem}
+
+footer{border-top:1px solid var(--linha);padding-block:2rem 2.5rem;font-size:.92rem;color:var(--texto)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem 2rem}
+
+.doc{max-width:44rem;padding-block:3.5rem 5rem}
+.doc h1{font-size:clamp(2rem,5vw,3rem);font-weight:850}
+.doc h2{font-size:1.35rem;margin-top:2.4rem}
+.doc p{margin-top:.8rem;color:var(--texto)}
+
+@media (max-width:48rem){
+  .hero{grid-template-columns:1fr;padding-block:1.5rem 3rem}
+  .voo{max-width:24rem;margin-inline:auto}
+  section{padding-block:3.5rem}
+  .ideias,.apps .wrap{grid-template-columns:1fr}
+  .favos{width:10rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .abelha,.asa{animation:none}
+}
